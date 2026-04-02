@@ -13,8 +13,7 @@ function Header() {
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
 
-  // Hide header on surprise-me page (has its own full-screen UI)
-  if (location.pathname === '/surprise-me') return null
+  
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -26,7 +25,8 @@ function Header() {
     onSuccess: (res) => GetUserProfile(res),
     onError: (error) => console.log(error)
   })
-
+  if (location.pathname === '/surprise-me') return null
+  
   const GetUserProfile = (tokenInfo) => {
     axios.get(`https://www.googleapis.com/oauth2/v1/userinfo?access_token=${tokenInfo.access_token}`, {
       headers: { Authorization: `Bearer ${tokenInfo.access_token}`, Accept: 'application/json' }
